@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Poppy Playtime Chapter 5 | بوابة التحميل المحمية والحسابات</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: rgba(18, 24, 36, 0.94);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #ef4444;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 20, 30, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .brand-title { font-weight: 800; font-size: 1rem; white-space: nowrap; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-guest   { background: rgba(59,130,246,0.18); color: #60a5fa; border-color: rgba(59,130,246,0.4); }
+    .badge-member  { background: rgba(16,185,129,0.18); color: #34d399; border-color: rgba(16,185,129,0.4); }
+    .badge-founder { background: rgba(245,158,11,0.2);  color: #fbbf24; border-color: rgba(245,158,11,0.5); }
+    .badge-admin   { background: rgba(239,68,68,0.2);   color: #f87171; border-color: rgba(239,68,68,0.45); }
+    .badge-mod     { background: rgba(139,92,246,0.2);  color: #a78bfa; border-color: rgba(139,92,246,0.45); }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    button, .btn, select, textarea {
+      font-family: inherit;
+    }
+
+    button, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary   { background: var(--accent); color: #fff; }
+    .btn-secondary { background: #1f2937; color: #fff; border-color: var(--border); }
+    .btn-gold      { background: var(--gold); color: #111827; }
+    .btn-green     { background: var(--green); color: #052e16; }
+    .btn-purple    { background: var(--purple); color: #fff; }
+    .btn-danger    { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+    .btn-disabled  { background: #374151; color: #9ca3af; cursor: not-allowed; }
+    .btn-sm        { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 26px 16px;
+      background: linear-gradient(145deg, rgba(239,68,68,0.18), rgba(18,24,36,0.95));
+    }
+
+    .hero h1 { font-size: clamp(1.45rem, 5vw, 2.2rem); font-weight: 900; margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 16px; font-size: 0.94rem; }
+
+    .lock-banner {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.35);
+      color: #fde68a;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .lock-banner.unlocked {
+      background: rgba(16,185,129,0.14);
+      border-color: rgba(16,185,129,0.4);
+      color: #6ee7b7;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.45rem; font-weight: 900; color: #fff; }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 0.86rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
+    th { color: var(--muted); background: rgba(255,255,255,0.03); font-weight: 700; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 250;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .test-box {
+      background: #0b1220;
+      border: 1px solid rgba(59,130,246,0.4);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .recaptcha-mock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f9fafb;
+      color: #111827;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .recaptcha-mock.checked {
+      background: #ecfdf5;
+      border: 2px solid var(--green);
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid #6b7280;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .recaptcha-mock.checked .check-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .msg {
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .msg.err { display: block; background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .msg.ok  { display: block; background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+
+    .log-box {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+      color: #d1d5db;
+    }
+    .log-item { padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+    .log-item:last-child { border-bottom: none; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 480px) {
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .brand-group { justify-content: space-between; }
+      .header-actions button { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-title">Poppy Playtime Ch.5</span>
+        <span id="sessionBadge" class="badge badge-guest">زائر (غير مسجل)</span>
+      </div>
+      <div class="header-actions">
+        <button id="loginBtn" class="btn-primary" onclick="openAuthModal()">✉️ تسجيل الدخول</button>
+        <button id="dashboardToggleBtn" class="btn-purple hidden" onclick="toggleDashboardSection()">🎛️ لوحة التحكم</button>
+        <button id="founderBtn" class="btn-gold" onclick="openFounderModal()">👑 المطور</button>
+        <button id="logoutBtn" class="btn-danger hidden" onclick="logout()">تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Download Gate -->
+    <section class="card hero">
+      <h1>Poppy Playtime Chapter 5</h1>
+      <p>التحميل مقفول تلقائياً للروبوتات والزوار غير المسجلين. سجّل الدخول بالإيميل واجتز الاختبارين (كابتشا + جمع/طرح بسيط) لفتح زر التحميل. الجلسة محفوظة تلقائياً في المتصفح.</p>
+
+      <div id="lockBanner" class="lock-banner">
+        🔒 التحميل مقفول — يجب تسجيل الدخول واجتياز الاختبارين أولاً
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+        <button id="downloadBtn" class="btn btn-disabled" onclick="handleDownloadClick()">🔒 تحميل APK (مقفول)</button>
+        <button id="openDashHeroBtn" class="btn btn-secondary hidden" onclick="toggleDashboardSection()">🎛️ فتح لوحة التحكم</button>
+      </div>
+    </section>
+
+    <!-- Admin / Founder Control Panel -->
+    <section id="adminDashboard" class="card hidden" style="border-color: rgba(245,158,11,0.45);">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+        <h3>🎛️ لوحة التحكم الكاملة (FOUNDER / ADMIN)</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn-secondary btn-sm" onclick="exportStateJSON()">💾 تصدير JSON</button>
+          <button class="btn-danger btn-sm" onclick="resetAllData()">♻️ إعادة ضبط المصنع</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" id="statTotal">0</div><div class="stat-lbl">إجمالي الحسابات</div></div>
+        <div class="stat-box"><div class="stat-val" id="statVerified">0</div><div class="stat-lbl">حسابات محققة</div></div>
+        <div class="stat-box"><div class="stat-val" id="statDownloads">0</div><div class="stat-lbl">عمليات التحميل</div></div>
+        <div class="stat-box"><div class="stat-val" id="statBlocked">0</div><div class="stat-lbl">محظورة / روبوتات</div></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="test-box" style="margin-bottom:0;">
+          <h4 style="margin-bottom:8px;">⚙️ إعدادات البوابة والتحميل</h4>
+          <label>رابط ملف APK / التحميل</label>
+          <input type="text" id="downloadUrlInput" placeholder="https://example.com/poppy-ch5.apk" />
+          <label>تغيير رمز المطور (PIN)</label>
+          <input type="text" id="founderPinInput" placeholder="الرمز الحالي: 1234" />
+          <button class="btn-gold btn-sm" onclick="savePortalSettings()">حفظ الإعدادات</button>
+        </div>
+
+        <div class="test-box" style="margin-bottom:0;">
+          <h4 style="margin-bottom:8px;">➕ إضافة حساب جديد</h4>
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="newAccEmail" placeholder="user@example.com" />
+          <label>الرتبة</label>
+          <select id="newAccRole">
+            <option value="MEMBER">MEMBER</option>
+            <option value="MODERATOR">MODERATOR</option>
+            <option value="ADMIN">ADMIN</option>
+            <option value="BOT / BLOCKED">BOT / BLOCKED</option>
+          </select>
+          <button class="btn-green btn-sm" onclick="addAccountFromDashboard()">إضافة الحساب</button>
+        </div>
+      </div>
+
+      <h4 style="margin-bottom:6px;">📜 سجل الأحداث (Audit Log)</h4>
+      <div id="auditLog" class="log-box"></div>
+    </section>
+
+    <!-- Accounts Ledger -->
+    <section class="card">
+      <h3 style="margin-bottom:10px;">📋 قائمة الحسابات والسجل الكامل</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الحساب / الإيميل</th>
+              <th>الرتبة</th>
+              <th>حالة التحقق</th>
+              <th>حالة التحميل</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="accountsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Fixed Issues & Features Summary -->
+    <section class="card grid-2">
+      <div>
+        <h3 style="margin-bottom:8px;">🛠️ المشاكل التي تم إصلاحها</h3>
+        <ul style="padding-right:18px; color:var(--muted); font-size:0.9rem;">
+          <li>تثبيت الجلسة والحسابات والنشاط في <code>localStorage</code> حتى لا يخرجك الـ refresh.</li>
+          <li>إضافة لوحة تحكم متكاملة للمطور/المدير (إحصائيات، تعديل الرتب، حظر/فك حظر، تغيير رابط APK ورمز الدخول، سجل أحداث، تصدير JSON).</li>
+          <li>إصلاح قص الشريط العلوي ومنع التحميل المباشر قبل اجتياز الاختبارين.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px;">🛡️ الاختباران المفعّلان عند الدخول</h3>
+        <ul style="padding-right:18px; color:var(--muted); font-size:0.9rem;">
+          <li><strong>الاختبار 1:</strong> كابتشا تأكيد «أنا لست روبوت».</li>
+          <li><strong>الاختبار 2:</strong> مسألة حسابية بسيطة (<strong>+</strong> أو <strong>−</strong> فقط).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login Modal with 2 Tests -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin-bottom:8px;">✉️ تسجيل الدخول لفتح التحميل</h3>
+      <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
+        أدخل بريدك الإلكتروني وأكمل الاختبارين فقط.
+      </p>
+
+      <div id="authMsg" class="msg"></div>
+
+      <label>البريد الإلكتروني</label>
+      <input type="email" id="emailInput" placeholder="player@example.com" />
+
+      <div class="test-box">
+        <label style="color:#93c5fd;">1️⃣ اختبار الكابتشا</label>
+        <div id="captchaBox" class="recaptcha-mock" onclick="toggleCaptcha()">
+          <span style="display:flex; align-items:center; gap:10px;">
+            <span id="captchaCheck" class="check-box"></span>
+            <span>أنا لست روبوت</span>
+          </span>
+          <span style="font-size:0.72rem; color:#4b5563;">reCAPTCHA</span>
+        </div>
+      </div>
+
+      <div class="test-box">
+        <label style="color:#93c5fd;">2️⃣ مسألة حسابية بسيطة (جمع أو طرح فقط)</label>
+        <div style="font-size:1.05rem; font-weight:800; margin-bottom:6px;" id="mathPrompt"></div>
+        <input type="number" id="mathInput" placeholder="اكتب الناتج" style="margin-bottom:0;" />
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="btn-green" style="flex:1;" onclick="submitEmailLogin()">تحقق وفتح التحميل</button>
+        <button class="btn-secondary" onclick="resetTests()">🔄 تجديد</button>
+        <button class="btn-danger" onclick="closeModal('authModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Founder Modal -->
+  <div id="founderModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin-bottom:10px;">👑 دخول المطور (FOUNDER)</h3>
+      <div id="founderMsg" class="msg"></div>
+      <label>الرمز السري</label>
+      <input type="password" id="founderPin" placeholder="الافتراضي: 1234" />
+      <div style="display:flex; gap:8px;">
+        <button class="btn-gold" style="flex:1;" onclick="loginFounder()">دخول</button>
+        <button class="btn-secondary" onclick="closeModal('founderModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "poppy_ch5_portal_state_v1";
+
+    const DEFAULT_STATE = {
+      founderPin: "1234",
+      downloadUrl: "",
+      currentEmail: null,
+      dashboardOpen: false,
+      accounts: [
+        { email: "founder@poppy.local", role: "FOUNDER", badge: "badge-founder", verified: true, downloaded: true },
+        { email: "admin@poppy.local", role: "ADMIN", badge: "badge-admin", verified: true, downloaded: false },
+        { email: "mod@poppy.local", role: "MODERATOR", badge: "badge-mod", verified: true, downloaded: false },
+        { email: "guest-bot@blocked.local", role: "BOT / BLOCKED", badge: "badge-guest", verified: false, downloaded: false }
+      ],
+      logs: [
+        { time: new Date().toLocaleTimeString("ar-EG"), text: "تم تهيئة البوابة ولوحة التحكم." }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          accounts: Array.isArray(parsed.accounts) && parsed.accounts.length ? parsed.accounts : structuredClone(DEFAULT_STATE.accounts),
+          logs: Array.isArray(parsed.logs) ? parsed.logs : structuredClone(DEFAULT_STATE.logs)
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    let expectedAnswer = 0;
+    let captchaPassed = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function addLog(text) {
+      state.logs.unshift({ time: new Date().toLocaleTimeString("ar-EG"), text });
+      state.logs = state.logs.slice(0, 40);
+      saveState();
+      renderLogs();
+    }
+
+    function roleToBadge(role) {
+      if (role === "FOUNDER") return "badge-founder";
+      if (role === "ADMIN") return "badge-admin";
+      if (role === "MODERATOR") return "badge-mod";
+      if (role === "MEMBER") return "badge-member";
+      return "badge-guest";
+    }
+
+    function getCurrentUser() {
+      if (!state.currentEmail) return null;
+      return state.accounts.find(a => a.email.toLowerCase() === state.currentEmail.toLowerCase()) || null;
+    }
+
+    function isStaff(user) {
+      return user && (user.role === "FOUNDER" || user.role === "ADMIN");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function resetTests() {
+      captchaPassed = false;
+      document.getElementById("captchaBox").classList.remove("checked");
+      document.getElementById("captchaCheck").textContent = "";
+
+      const isPlus = Math.random() < 0.5;
+      let a = Math.floor(Math.random() * 8) + 2;
+      let b = Math.floor(Math.random() * 6) + 1;
+      if (!isPlus && b > a) [a, b] = [b, a];
+
+      expectedAnswer = isPlus ? a + b : a - b;
+      document.getElementById("mathPrompt").textContent = `${a} ${isPlus ? "+" : "−"} ${b} = ?`;
+      document.getElementById("mathInput").value = "";
+      document.getElementById("authMsg").className = "msg";
+      document.getElementById("authMsg").textContent = "";
+    }
+
+    function toggleCaptcha() {
+      captchaPassed = !captchaPassed;
+      const box = document.getElementById("captchaBox");
+      const check = document.getElementById("captchaCheck");
+      if (captchaPassed) {
+        box.classList.add("checked");
+        check.textContent = "✓";
+      } else {
+        box.classList.remove("checked");
+        check.textContent = "";
+      }
+    }
+
+    function openAuthModal() {
+      resetTests();
+      openModal("authModal");
+    }
+
+    function openFounderModal() {
+      document.getElementById("founderPin").value = "";
+      const msg = document.getElementById("founderMsg");
+      msg.className = "msg";
+      msg.textContent = "";
+      openModal("founderModal");
+    }
+
+    function toggleDashboardSection() {
+      const user = getCurrentUser();
+      if (!isStaff(user)) return;
+      state.dashboardOpen = !state.dashboardOpen;
+      saveState();
+      updateUI();
+    }
+
+    function renderStats() {
+      const total = state.accounts.length;
+      const verified = state.accounts.filter(a => a.verified).length;
+      const downloads = state.accounts.filter(a => a.downloaded).length;
+      const blocked = state.accounts.filter(a => a.role === "BOT / BLOCKED").length;
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statVerified").textContent = verified;
+      document.getElementById("statDownloads").textContent = downloads;
+      document.getElementById("statBlocked").textContent = blocked;
+    }
+
+    function renderLogs() {
+      const box = document.getElementById("auditLog");
+      if (!box) return;
+      box.innerHTML = state.logs.map(l => `<div class="log-item"><strong>[${l.time}]</strong> ${l.text}</div>`).join("");
+    }
+
+    function renderAccounts() {
+      const user = getCurrentUser();
+      const staff = isStaff(user);
+      const tbody = document.getElementById("accountsTableBody");
+
+      tbody.innerHTML = state.accounts.map((acc, idx) => {
+        const isBlocked = acc.role === "BOT / BLOCKED";
+        const adminControls = staff ? `
+          <select style="width:auto; margin:0 4px 0 0; padding:4px 6px; font-size:0.78rem;" onchange="changeRole(${idx}, this.value)">
+            <option value="MEMBER" ${acc.role==="MEMBER"?"selected":""}>MEMBER</option>
+            <option value="MODERATOR" ${acc.role==="MODERATOR"?"selected":""}>MODERATOR</option>
+            <option value="ADMIN" ${acc.role==="ADMIN"?"selected":""}>ADMIN</option>
+            <option value="FOUNDER" ${acc.role==="FOUNDER"?"selected":""}>FOUNDER</option>
+            <option value="BOT / BLOCKED" ${acc.role==="BOT / BLOCKED"?"selected":""}>BOT / BLOCKED</option>
+          </select>
+          <button class="btn-danger btn-sm" onclick="deleteAccount(${idx})">حذف</button>
+        ` : "";
+
+        return `
+          <tr>
+            <td><strong>${acc.email}</strong></td>
+            <td><span class="badge ${roleToBadge(acc.role)}">${acc.role}</span></td>
+            <td>${acc.verified ? "اجتاز الاختبارين ✅" : (isBlocked ? "محظور ⛔" : "غير محقق ❌")}</td>
+            <td>${acc.downloaded ? "تم التحميل ✅" : "في الانتظار 🔒"}</td>
+            <td>
+              <button class="btn-secondary btn-sm" onclick="switchAccount(${idx})">تبديل</button>
+              ${adminControls}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function changeRole(idx, newRole) {
+      const acc = state.accounts[idx];
+      if (!acc) return;
+      acc.role = newRole;
+      acc.badge = roleToBadge(newRole);
+      if (newRole === "BOT / BLOCKED") acc.verified = false;
+      saveState();
+      addLog(`تغيير رتبة ${acc.email} إلى ${newRole}.`);
+      updateUI();
+    }
+
+    function deleteAccount(idx) {
+      const acc = state.accounts[idx];
+      if (!acc) return;
+      if (acc.email === state.currentEmail) state.currentEmail = null;
+      state.accounts.splice(idx, 1);
+      saveState();
+      addLog(`تم حذف الحساب ${acc.email}.`);
+      updateUI();
+    }
+
+    function addAccountFromDashboard() {
+      const email = document.getElementById("newAccEmail").value.trim();
+      const role = document.getElementById("newAccRole").value;
+      if (!email || !email.includes("@")) return alert("أدخل بريدًا إلكترونيًا صحيحًا.");
+      if (state.accounts.some(a => a.email.toLowerCase() === email.toLowerCase())) {
+        return alert("هذا الحساب موجود بالفعل.");
+      }
+      state.accounts.unshift({
+        email,
+        role,
+        badge: roleToBadge(role),
+        verified: role !== "BOT / BLOCKED",
+        downloaded: false
+      });
+      document.getElementById("newAccEmail").value = "";
+      saveState();
+      addLog(`إضافة حساب جديد: ${email} (${role}).`);
+      updateUI();
+    }
+
+    function savePortalSettings() {
+      const url = document.getElementById("downloadUrlInput").value.trim();
+      const pin = document.getElementById("founderPinInput").value.trim();
+      state.downloadUrl = url;
+      if (pin) state.founderPin = pin;
+      saveState();
+      addLog("تم تحديث إعدادات البوابة ورمز الدخول.");
+      alert("تم حفظ الإعدادات.");
+    }
+
+    function exportStateJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "poppy-ch5-dashboard-state.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      addLog("تم تصدير نسخة JSON من لوحة التحكم.");
+    }
+
+    function resetAllData() {
+      if (!confirm("هل أنت متأكد من إعادة ضبط جميع الحسابات والسجل؟")) return;
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      updateUI();
+    }
+
+    function switchAccount(idx) {
+      const acc = state.accounts[idx];
+      if (!acc.verified) {
+        openAuthModal();
+        document.getElementById("emailInput").value = acc.email;
+        const msg = document.getElementById("authMsg");
+        msg.className = "msg err";
+        msg.textContent = "هذا الحساب غير محقق أو محظور؛ أكمل الاختبارين لفتح التحميل.";
+        return;
+      }
+      state.currentEmail = acc.email;
+      saveState();
+      addLog(`تم التبديل إلى الحساب ${acc.email}.`);
+      updateUI();
+    }
+
+    function submitEmailLogin() {
+      const email = document.getElementById("emailInput").value.trim();
+      const mathVal = parseInt(document.getElementById("mathInput").value, 10);
+      const msg = document.getElementById("authMsg");
+
+      if (!email || !email.includes("@")) {
+        msg.className = "msg err";
+        msg.textContent = "أدخل بريدًا إلكترونيًا صحيحًا أولاً.";
+        return;
+      }
+      if (!captchaPassed) {
+        msg.className = "msg err";
+        msg.textContent = "يجب تأكيد اختبار الكابتشا (أنا لست روبوت).";
+        return;
+      }
+      if (Number.isNaN(mathVal) || mathVal !== expectedAnswer) {
+        msg.className = "msg err";
+        msg.textContent = "ناتج المسألة الحسابية غير صحيح. جرّب مرة أخرى.";
+        resetTests();
+        return;
+      }
+
+      let acc = state.accounts.find(a => a.email.toLowerCase() === email.toLowerCase());
+      if (!acc) {
+        acc = { email, role: "MEMBER", badge: "badge-member", verified: true, downloaded: false };
+        state.accounts.unshift(acc);
+      } else {
+        acc.verified = true;
+        if (acc.role === "BOT / BLOCKED") {
+          acc.role = "MEMBER";
+          acc.badge = "badge-member";
+        }
+      }
+
+      state.currentEmail = acc.email;
+      saveState();
+      addLog(`تسجيل دخول ناجح للحساب ${acc.email}.`);
+
+      msg.className = "msg ok";
+      msg.textContent = "تم التحقق بنجاح! تم فتح زر التحميل.";
+
+      setTimeout(() => {
+        closeModal("authModal");
+        updateUI();
+      }, 450);
+    }
+
+    function loginFounder() {
+      const pin = document.getElementById("founderPin").value.trim();
+      const msg = document.getElementById("founderMsg");
+      if (pin === state.founderPin) {
+        const founder = state.accounts.find(a => a.role === "FOUNDER") || state.accounts[0];
+        founder.verified = true;
+        state.currentEmail = founder.email;
+        state.dashboardOpen = true;
+        saveState();
+        addLog(`دخول المطور (${founder.email}) وفتح لوحة التحكم.`);
+        closeModal("founderModal");
+        updateUI();
+      } else {
+        msg.className = "msg err";
+        msg.textContent = "الرمز السري غير صحيح.";
+      }
+    }
+
+    function logout() {
+      if (state.currentEmail) addLog(`تسجيل خروج من الحساب ${state.currentEmail}.`);
+      state.currentEmail = null;
+      state.dashboardOpen = false;
+      saveState();
+      updateUI();
+    }
+
+    function handleDownloadClick() {
+      const user = getCurrentUser();
+      if (!user || !user.verified) {
+        openAuthModal();
+        return;
+      }
+      user.downloaded = true;
+      saveState();
+      addLog(`تم بدء التحميل لحساب ${user.email}.`);
+      if (state.downloadUrl) {
+        window.open(state.downloadUrl, "_blank", "noopener,noreferrer");
+      } else {
+        alert("تم فتح التحميل لحساب: " + user.email + "\n(يمكنك إضافة رابط APK من لوحة التحكم)");
+      }
+      updateUI();
+    }
+
+    function updateUI() {
+      const user = getCurrentUser();
+      const staff = isStaff(user);
+
+      const badge = document.getElementById("sessionBadge");
+      const banner = document.getElementById("lockBanner");
+      const dlBtn = document.getElementById("downloadBtn");
+      const loginBtn = document.getElementById("loginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const dashToggleBtn = document.getElementById("dashboardToggleBtn");
+      const openDashHeroBtn = document.getElementById("openDashHeroBtn");
+      const adminDashboard = document.getElementById("adminDashboard");
+
+      if (user && user.verified) {
+        badge.textContent = `${user.role} (${user.email})`;
+        badge.className = `badge ${roleToBadge(user.role)}`;
+        banner.textContent = `🔓 التحميل مفتوح لحساب ${user.email} بعد اجتياز الاختبارين`;
+        banner.className = "lock-banner unlocked";
+        dlBtn.textContent = "⬇️ تحميل APK (مفتوح)";
+        dlBtn.className = "btn btn-green";
+        loginBtn.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+      } else {
+        badge.textContent = "زائر (غير مسجل)";
+        badge.className = "badge badge-guest";
+        banner.textContent = "🔒 التحميل مقفول — يجب تسجيل الدخول واجتياز الاختبارين أولاً";
+        banner.className = "lock-banner";
+        dlBtn.textContent = "🔒 تحميل APK (مقفول)";
+        dlBtn.className = "btn btn-disabled";
+        loginBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+      }
+
+      if (staff) {
+        dashToggleBtn.classList.remove("hidden");
+        openDashHeroBtn.classList.remove("hidden");
+        adminDashboard.classList.toggle("hidden", !state.dashboardOpen);
+        document.getElementById("downloadUrlInput").value = state.downloadUrl || "";
+        renderStats();
+        renderLogs();
+      } else {
+        dashToggleBtn.classList.add("hidden");
+        openDashHeroBtn.classList.add("hidden");
+        adminDashboard.classList.add("hidden");
+      }
+
+      renderAccounts();
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>
