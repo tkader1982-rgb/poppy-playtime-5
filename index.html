@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poppy Portal v6 | بوابة قناة SaiarXp</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; color: var(--accent); }
+    .container {
+      max-width: 960px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.65rem;
+      margin-top: 0.35rem;
+      margin-bottom: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+    }
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #000;
+    }
+    .video-wrap iframe,
+    .video-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .news-item {
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0;
+    }
+    .news-item:last-child { border-bottom: none; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .hidden { display: none; }
+    .alert {
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      font-size: 0.92rem;
+    }
+    .alert-success { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+    .alert-error { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    details {
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 0;
+    }
+    details:last-child { border-bottom: none; }
+    summary { cursor: pointer; font-weight: 600; }
+    .video-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Poppy Portal v6 — SaiarXp</h1>
+    <div>
+      <button id="openAdminBtn" class="btn btn-outline">لوحة الأدمن</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- قسم التحميل -->
+    <section class="card">
+      <h2>تحميل الملف</h2>
+      <p class="muted">اضغط على الزر بالأسفل لفتح رابط التحميل المباشر (يفتح في تبويب جديد ويبدأ بـ https://).</p>
+      <a id="downloadBtn" class="btn" href="https://example.com" target="_blank" rel="noopener noreferrer">
+        تحميل الملف الآن
+      </a>
+      <p id="downloadHint" class="muted" style="margin-top:0.5rem;"></p>
+    </section>
+
+    <!-- قسم الفيديو (مع حل مشكلة رفض الاتصال / عدم الظهور) -->
+    <section class="card">
+      <h2>فيديو الشرح</h2>
+      <div id="videoContainer" class="video-wrap">
+        <iframe
+          id="videoFrame"
+          src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1"
+          title="فيديو الشرح"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-actions">
+        <a id="videoFallbackLink" class="btn btn-outline" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">
+          فتح الفيديو على يوتيوب مباشرة
+        </a>
+        <span class="muted">لوظهر خطأ أو شاشة سوداء داخل الصفحة (بسبب فتح الملف محلياً)، اضغط الزر ده.</span>
+      </div>
+    </section>
+
+    <!-- قسم الأخبار -->
+    <section class="card">
+      <h2>آخر الأخبار والتحديثات</h2>
+      <div id="newsList"></div>
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section class="card">
+      <h2>الأسئلة الشائعة (FAQ)</h2>
+      <details>
+        <summary>الرابط مش راضي يفتح معايا، أعمل إيه؟</summary>
+        <p class="muted">تأكد إنك فاتح المتصفح بشكل عادي بدون مانع إعلانات أو نوافذ منبثقة، أو اضغط مطولاً على زر التحميل واختر "فتح في علامة تبويب جديدة".</p>
+      </details>
+      <details>
+        <summary>الفيديو بيظهر شاشة سوداء أو "رفض الاتصال"؟</summary>
+        <p class="muted">يوتيوب أحياناً يمنع تشغيل الفيديو المضمن لو فتحت ملف الـ HTML مباشرة من جهازك (file://) أو لو صاحب القناة مانع التضمين. الحل: اضغط زر "فتح الفيديو على يوتيوب مباشرة"، أو ارفع الصفحة على GitHub Pages / استضافة https.</p>
+      </details>
+    </section>
+
+    <!-- لوحة الأدمن -->
+    <section id="adminSection" class="card hidden">
+      <h2>لوحة تحكم الأدمن (Owner: SaiarXp)</h2>
+      <div id="loginBox">
+        <label>اسم المستخدم</label>
+        <input id="loginUser" type="text" placeholder="SaiarXp" />
+        <label>كلمة المرور</label>
+        <input id="loginPass" type="password" placeholder="أدخل كلمة المرور" />
+        <button id="loginBtn" class="btn">تسجيل الدخول</button>
+        <p id="loginMsg" class="muted"></p>
+      </div>
+
+      <div id="adminControls" class="hidden">
+        <div id="adminStatus"></div>
+
+        <h3>تعديل رابط التحميل (يجب أن يبدأ بـ https://)</h3>
+        <input id="downloadUrlInput" type="url" placeholder="https://example.com/file" />
+        <button id="saveDownloadBtn" class="btn">حفظ رابط التحميل</button>
+
+        <h3 style="margin-top:1.25rem;">تعديل رابط فيديو الشرح (يوتيوب أو رابط mp4 مباشر)</h3>
+        <input id="videoUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=... أو https://youtu.be/... أو رابط shorts" />
+        <button id="saveVideoBtn" class="btn">حفظ رابط الفيديو</button>
+
+        <h3 style="margin-top:1.25rem;">إضافة خبر جديد</h3>
+        <input id="newsTitleInput" type="text" placeholder="عنوان الخبر" />
+        <textarea id="newsBodyInput" rows="3" placeholder="تفاصيل الخبر"></textarea>
+        <button id="addNewsBtn" class="btn">نشر الخبر</button>
+
+        <div style="margin-top:1.25rem;">
+          <button id="logoutBtn" class="btn btn-danger">تسجيل الخروج</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DEFAULT_DATA = {
+      downloadUrl: "https://example.com",
+      videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      news: [
+        {
+          title: "إطلاق Poppy Portal v6",
+          body: "تم تحديث الموقع ودعم روابط التحميل المباشرة (https://) وإصلاح مشغل فيديو الشرح.",
+          date: "2026-12-24"
+        }
+      ]
+    };
+
+    const ADMIN_USER = "SaiarXp";
+    const ADMIN_PASS = "123456"; // غيّر كلمة المرور من هنا لو حبيت
+
+    function normalizeHttps(url) {
+      if (!url) return "";
+      let clean = url.trim();
+      if (clean.startsWith("http://")) {
+        clean = "https://" + clean.slice(7);
+      } else if (!clean.startsWith("https://")) {
+        clean = "https://" + clean;
+      }
+      return clean;
+    }
+
+    function extractYouTubeId(url) {
+      const clean = normalizeHttps(url);
+      // يدعم: watch?v=, youtu.be/, embed/, shorts/, live/
+      const match = clean.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem("poppy_portal_v6_data");
+        return raw ? JSON.parse(raw) : DEFAULT_DATA;
+      } catch (e) {
+        return DEFAULT_DATA;
+      }
+    }
+
+    function saveData(data) {
+      localStorage.setItem("poppy_portal_v6_data", JSON.stringify(data));
+    }
+
+    function renderVideo(rawUrl) {
+      const cleanUrl = normalizeHttps(rawUrl);
+      const container = document.getElementById("videoContainer");
+      const fallback = document.getElementById("videoFallbackLink");
+      fallback.href = cleanUrl;
+
+      const ytId = extractYouTubeId(cleanUrl);
+      if (ytId) {
+        // استخدام نطاق youtube-nocookie وإعدادات referrer لحل أغلب مشاكل رفض الاتصال
+        const embedSrc = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1`;
+        container.innerHTML = `<iframe
+          id="videoFrame"
+          src="${embedSrc}"
+          title="فيديو الشرح"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>`;
+      } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(cleanUrl)) {
+        // تشغيل مباشر لملفات الفيديو MP4/WebM
+        container.innerHTML = `<video controls playsinline src="${cleanUrl}"></video>`;
+      } else {
+        // أي رابط تضمين آخر
+        container.innerHTML = `<iframe
+          id="videoFrame"
+          src="${cleanUrl}"
+          title="فيديو الشرح"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>`;
+      }
+    }
+
+    function render() {
+      const data = loadData();
+      const safeDownload = normalizeHttps(data.downloadUrl);
+      const downloadBtn = document.getElementById("downloadBtn");
+      downloadBtn.href = safeDownload;
+      document.getElementById("downloadHint").textContent = "الرابط الحالي: " + safeDownload;
+
+      renderVideo(data.videoUrl);
+
+      const newsList = document.getElementById("newsList");
+      newsList.innerHTML = "";
+      data.news.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "news-item";
+        div.innerHTML = `<strong>${item.title}</strong><div class="muted">${item.date}</div><p style="margin:0.35rem 0 0;">${item.body}</p>`;
+        newsList.appendChild(div);
+      });
+
+      document.getElementById("downloadUrlInput").value = safeDownload;
+      document.getElementById("videoUrlInput").value = normalizeHttps(data.videoUrl);
+    }
+
+    function showStatus(msg, isError = false) {
+      const el = document.getElementById("adminStatus");
+      el.innerHTML = `<div class="alert ${isError ? "alert-error" : "alert-success"}">${msg}</div>`;
+    }
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminSection").classList.toggle("hidden");
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("adminControls").classList.remove("hidden");
+        showStatus("تم تسجيل الدخول بنجاح.");
+      } else {
+        document.getElementById("loginMsg").textContent = "بيانات الدخول غير صحيحة.";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      document.getElementById("adminControls").classList.add("hidden");
+      document.getElementById("loginBox").classList.remove("hidden");
+      document.getElementById("loginPass").value = "";
+    });
+
+    document.getElementById("saveDownloadBtn").addEventListener("click", () => {
+      const val = document.getElementById("downloadUrlInput").value.trim();
+      if (!val) return showStatus("أدخل رابطاً أولاً.", true);
+      const data = loadData();
+      data.downloadUrl = normalizeHttps(val);
+      saveData(data);
+      render();
+      showStatus("تم حفظ رابط التحميل بصيغة https:// بنجاح.");
+    });
+
+    document.getElementById("saveVideoBtn").addEventListener("click", () => {
+      const val = document.getElementById("videoUrlInput").value.trim();
+      if (!val) return showStatus("أدخل رابط الفيديو أولاً.", true);
+      const data = loadData();
+      data.videoUrl = normalizeHttps(val);
+      saveData(data);
+      render();
+      showStatus("تم تحديث فيديو الشرح بنجاح.");
+    });
+
+    document.getElementById("addNewsBtn").addEventListener("click", () => {
+      const title = document.getElementById("newsTitleInput").value.trim();
+      const body = document.getElementById("newsBodyInput").value.trim();
+      if (!title || !body) return showStatus("اكتب عنوان الخبر والتفاصيل.", true);
+      const data = loadData();
+      data.news.unshift({
+        title,
+        body,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveData(data);
+      document.getElementById("newsTitleInput").value = "";
+      document.getElementById("newsBodyInput").value = "";
+      render();
+      showStatus("تم نشر الخبر بنجاح.");
+    });
+
+    render();
+  </script>
+</body>
+</html>
